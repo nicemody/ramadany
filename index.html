@@ -495,7 +495,7 @@ function heroState(now) {
     return { lab: "فاضل على السحور", target: now >= maghrib ? fajrNext : fajr, from: from, sub: "الإمساك " + clock(t.fajr) };
   }
   var ne = nextEvent(now), pv = prevEvent(now);
-  return { lab: "فاضل على " + ne.next.label, target: ne.next.at, from: pv.at, sub: "بعدها " + clock(ne.next.at.getHours() + ne.next.at.getMinutes() / 60) };
+  return { lab: "فاضل على " + ne.next.label, target: ne.next.at, from: pv.at, sub: clock(ne.next.at.getHours() + ne.next.at.getMinutes() / 60) };
 }
 
 var RING_C = 2 * Math.PI * 92;
@@ -549,7 +549,7 @@ function tileSubs(now) {
   var ri = ramInfo(now), t = prayerTimes(now);
   var sub = {};
   var hs = heroState(now);
-  sub.s1 = hs.lab.replace("فاضل على ", "فاضل ") + " " + shortDur(hs.target - now);
+  sub.s1 = hs.lab + " " + shortDur(hs.target - now);
   sub.s2 = "المغرب " + clock(t.maghrib);
   var pending = S.duas.filter(function (d) { return !d.done; }).length;
   var answered = S.duas.filter(function (d) { return d.done; }).length;
