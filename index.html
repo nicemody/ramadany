@@ -371,7 +371,15 @@ function load() {
   if (!S.sadaqa.log) S.sadaqa.log = {};
   Object.keys(S.sadaqa.log).forEach(function (d) {
     var e = S.sadaqa.log[d];
-    if (typeof e !== "object" || e === null) S.sadaqa.log[d] = e ? { money: e } : {};
+    if (Array.isArray(e)) return;
+    var arr = [];
+    if (typeof e === "number") { if (e) arr.push({ k: "money", v: e }); }
+    else if (e && typeof e === "object") {
+      if (e.money) arr.push({ k: "money", v: typeof e.money === "number" ? e.money : 0 });
+      if (e.item) arr.push({ k: "item", t: "" });
+      if (e.deed) arr.push({ k: "deed", t: "" });
+    }
+    S.sadaqa.log[d] = arr;
   });
   if (!S.wird) S.wird = { target: 5, log: {} };
   if (!S.wird.log) S.wird.log = {};
@@ -566,8 +574,8 @@ function tileSubs(now) {
   sub.s6 = answeredDays ? ar(answeredDays) + " يوم متسجل" : "سؤال كل يوم";
   var left = S.people.filter(function (p) { return !S.peopleLog[p.n]; }).length;
   sub.s7 = left ? ar(left) + " لسه ما كلمتهمش" : "كلهم اتكلمت معاهم";
-  var st8 = sadaqaTotals();
-  sub.s8 = st8.all ? "إجمالي " + ar(st8.all) + " صدقة" : "ابدأ النهاردة";
+  var st8 = sadaqaToday(now);
+  sub.s8 = st8.all ? "النهاردة " + ar(st8.all) + " صدقة" : "لسه ما تصدقتش النهاردة";
   var nDone = Object.keys(S.nights).filter(function (k) { return S.nights[k]; }).length;
   sub.s9 = ar(nDone) + " من ١٠ ليالي";
   var rem = Math.max(0, S.khatma.total - S.khatma.read);
@@ -847,60 +855,92 @@ function r7() {
 /* ---------- ٨ صدقتي ---------- */
 function sadaqaDay(d) {
   var e = S.sadaqa.log[ymd(d)];
-  return (e && typeof e === "object") ? e : {};
+  return Array.isArray(e) ? e : [];
 }
 function sadaqaTotals() {
   var tot = { money: 0, item: 0, deed: 0, all: 0, days: 0, amount: 0 };
   Object.keys(S.sadaqa.log).forEach(function (d) {
     var e = S.sadaqa.log[d];
-    if (!e || typeof e !== "object") return;
-    var n = 0;
-    if (e.money) { tot.money++; n++; if (typeof e.money === "number") tot.amount += e.money; }
-    if (e.item) { tot.item++; n++; }
-    if (e.deed) { tot.deed++; n++; }
-    if (n) { tot.all += n; tot.days++; }
+    if (!Array.isArray(e) || !e.length) return;
+    tot.days++;
+    e.forEach(function (x) {
+      if (!x || !x.k) return;
+      tot[x.k] = (tot[x.k] || 0) + 1;
+      tot.all++;
+      if (x.k === "money" && typeof x.v === "number") tot.amount += x.v;
+    });
   });
   return tot;
 }
+function sadaqaToday(now) {
+  var list = sadaqaDay(now), c = { money: 0, item: 0, deed: 0, all: 0, amount: 0 };
+  list.forEach(function (x) {
+    if (!x || !x.k) return;
+    c[x.k] = (c[x.k] || 0) + 1; c.all++;
+    if (x.k === "money" && typeof x.v === "number") c.amount += x.v;
+  });
+  return c;
+}
+function sadaqaList(list, kind) {
+  var items = [];
+  list.forEach(function (x, i) { if (x.k === kind) items.push({ x: x, i: i }); });
+  if (!items.length) return "";
+  return '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:7px">' + items.map(function (o) {
+    var label = o.x.k === "money" ? ar(o.x.v) + " ج" : (o.x.t || "—");
+    return '<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(227,195,107,.12);' +
+      'border:1px solid rgba(227,195,107,.25);color:var(--gold2);font-size:11.5px;padding:6px 9px;border-radius:99px;max-width:100%">' +
+      '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px">' + esc(label) + "</span>" +
+      '<button class="x" data-a="sdUndo" data-i="' + o.i + '" style="width:18px;height:18px;flex:0 0 18px;font-size:13px;background:rgba(0,0,0,.25)">×</button></span>';
+  }).join("") + "</div>";
+}
 function r8() {
-  var now = new Date(), today = sadaqaDay(now), tot = sadaqaTotals();
-  var didMoney = !!today.money;
+  var now = new Date(), list = sadaqaDay(now), td = sadaqaToday(now), tot = sadaqaTotals();
   var html = '<div class="card fade" style="text-align:center">' +
-    '<div style="font-size:12px;color:var(--mut)">إجمالي الصدقات</div>' +
-    '<div class="num" style="font-size:36px;font-weight:700;color:var(--gold2);line-height:1.3">' + ar(tot.all) + "</div>" +
-    '<div style="font-size:11.5px;color:var(--mut)">في ' + ar(tot.days) + " يوم" +
-    (tot.amount ? " · منها " + ar(tot.amount) + " ج نقود" : "") + "</div></div>";
+    '<div style="font-size:12px;color:var(--mut)">صدقات النهاردة</div>' +
+    '<div class="num" style="font-size:40px;font-weight:700;color:var(--gold2);line-height:1.25">' + ar(td.all) + "</div>" +
+    '<div style="font-size:11.5px;color:var(--mut)">نقود ' + ar(td.money) + " · عينية " + ar(td.item) + " · أفعال " + ar(td.deed) +
+    (td.amount ? " · " + ar(td.amount) + " ج" : "") + "</div>" +
+    '<div style="font-size:10.5px;color:#66748A;margin-top:6px">بيتصفّر لوحده كل يوم</div></div>';
 
-  /* صدقة نقود — زي ما هي: عدّاد المبلغ اليومي */
+  /* صدقة نقود — عدّاد المبلغ زي ما هو */
   html += '<div class="card" style="text-align:center">' +
-    '<div style="font-size:13px;font-weight:600">صدقة نقود</div>' +
+    '<div style="font-size:13.5px;font-weight:600">صدقة نقود</div>' +
     '<div style="font-size:11.5px;color:#8B97A8;margin-top:2px">فلوس تحطها لحد محتاج، ولو جنيه.</div>' +
     '<div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0 2px">' +
     '<button class="x" data-a="sdDown" style="font-size:20px">−</button>' +
     '<div><b class="num" style="font-size:30px;color:var(--gold2)">' + ar(S.sadaqa.amt) + '</b><div style="font-size:11px;color:var(--mut)">جنيه</div></div>' +
     '<button class="x" data-a="sdUp" style="font-size:20px">+</button></div>' +
-    '<button class="btn' + (didMoney ? " ghost" : "") + '" data-a="sdDone" style="margin-top:12px">' +
-    (didMoney ? "اتصدقت النهاردة ✓ (تراجع)" : "اتصدقت النهاردة") + "</button></div>";
+    '<button class="btn" data-a="sdMoney" style="margin-top:12px">ضيف صدقة نقود</button>' +
+    sadaqaList(list, "money") + "</div>";
 
-  /* صدقة عينية وصدقة أفعال */
-  html += ["item", "deed"].map(function (kind) {
-    var k = SADAQA_KINDS.filter(function (x) { return x.k === kind; })[0];
-    var on = !!today[kind];
-    return '<div class="card' + (on ? " on" : "") + '" style="display:flex;align-items:center;gap:12px' + (on ? ";border-color:rgba(227,195,107,.35)" : "") + '">' +
-      '<div style="flex:1"><div style="font-size:13.5px;font-weight:600">' + k.t + "</div>" +
-      '<div style="font-size:11.5px;color:#8B97A8;line-height:1.6">' + k.d + "</div>" +
-      '<div style="font-size:11px;margin-top:3px;color:' + (on ? "var(--ok)" : "#66748A") + '">' +
-      (on ? "اتعملت النهاردة ✓" : "لسه ما عملتهاش النهاردة") + "</div></div>" +
-      '<button class="btn mini' + (on ? " ghost" : "") + '" data-a="sd" data-k="' + kind + '">' +
-      (on ? "تراجع" : "عملتها") + "</button></div>";
-  }).join("");
+  /* صدقة عينية */
+  html += '<div class="card">' +
+    '<div style="font-size:13.5px;font-weight:600">صدقة عينية</div>' +
+    '<div style="font-size:11.5px;color:#8B97A8;margin-top:2px">حاجة من اللي عندك: أكل، هدوم، أو حاجة ناقصة لحد.</div>' +
+    '<input class="inp" id="sdItemIn" placeholder="كانت إيه؟ زي: شنطة أكل لجارتي" style="margin-top:10px">' +
+    '<button class="btn ghost" data-a="sdItem" style="margin-top:8px">ضيف صدقة عينية</button>' +
+    sadaqaList(list, "item") + "</div>";
 
-  html += '<div class="card" style="display:flex;text-align:center;padding:14px 8px">' +
+  /* صدقة أفعال */
+  html += '<div class="card">' +
+    '<div style="font-size:13.5px;font-weight:600">صدقة أفعال</div>' +
+    '<div style="font-size:11.5px;color:#8B97A8;margin-top:2px">مساعدة بإيدك، أو كلمة طيبة، أو خدمة تعملها لحد.</div>' +
+    '<input class="inp" id="sdDeedIn" placeholder="عملت إيه؟ زي: وصلت طلبية لجاري" style="margin-top:10px">' +
+    '<button class="btn ghost" data-a="sdDeed" style="margin-top:8px">ضيف صدقة أفعال</button>' +
+    sadaqaList(list, "deed") + "</div>";
+
+  /* الإجمالي تحت */
+  html += '<div class="card" style="text-align:center;margin-top:14px">' +
+    '<div style="font-size:12px;color:var(--mut)">إجمالي الصدقات</div>' +
+    '<div class="num" style="font-size:32px;font-weight:700;color:#fff;line-height:1.3">' + ar(tot.all) + "</div>" +
+    '<div style="font-size:11.5px;color:var(--mut)">في ' + ar(tot.days) + " يوم" +
+    (tot.amount ? " · منها " + ar(tot.amount) + " ج نقود" : "") + "</div>" +
+    '<div style="display:flex;text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)">' +
     SADAQA_KINDS.map(function (k) {
-      return '<div style="flex:1"><div class="num" style="font-size:19px;font-weight:600;color:var(--gold2)">' + ar(tot[k.k]) + "</div>" +
+      return '<div style="flex:1"><div class="num" style="font-size:18px;font-weight:600;color:var(--gold2)">' + ar(tot[k.k]) + "</div>" +
         '<div style="font-size:10.5px;color:var(--mut)">' + k.t.replace("صدقة ", "") + "</div></div>";
-    }).join("") + "</div>";
-  html += '<p class="hint">كل نوع بيتجدد لوحده كل يوم. اللي عملته محفوظ، والإجمالي بيكبر معاك.</p>';
+    }).join("") + "</div></div>";
+  html += '<p class="hint">كل يوم بيبدأ من الصفر، واللي عملته بيفضل في الإجمالي. تقدر تضيف أكتر من صدقة في اليوم.</p>';
   return html;
 }
 
@@ -1047,19 +1087,23 @@ function onAction(e) {
     case "copyMsg": copyText(el.getAttribute("data-t")); break;
     case "sdUp": S.sadaqa.amt = Math.min(5000, S.sadaqa.amt + 5); save(); rerender(); break;
     case "sdDown": S.sadaqa.amt = Math.max(1, S.sadaqa.amt - 5); save(); rerender(); break;
-    case "sdDone":
-      var dm = S.sadaqa.log[today];
-      if (!dm || typeof dm !== "object") dm = S.sadaqa.log[today] = {};
-      if (dm.money) delete dm.money; else dm.money = S.sadaqa.amt;
-      if (!Object.keys(dm).length) delete S.sadaqa.log[today];
-      save(); rerender(); if (dm.money) toast("ربنا يتقبل منك"); break;
-    case "sd":
-      var kk = el.getAttribute("data-k");
-      var day = S.sadaqa.log[today];
-      if (!day || typeof day !== "object") day = S.sadaqa.log[today] = {};
-      if (day[kk]) delete day[kk]; else day[kk] = true;
-      if (!Object.keys(day).length) delete S.sadaqa.log[today];
-      save(); rerender(); if (day[kk]) toast("ربنا يتقبل منك"); break;
+    case "sdMoney":
+      if (!Array.isArray(S.sadaqa.log[today])) S.sadaqa.log[today] = [];
+      S.sadaqa.log[today].push({ k: "money", v: S.sadaqa.amt });
+      save(); rerender(); toast("ربنا يتقبل منك"); break;
+    case "sdItem":
+    case "sdDeed":
+      var kind = a === "sdItem" ? "item" : "deed";
+      var box = document.getElementById(kind === "item" ? "sdItemIn" : "sdDeedIn");
+      var txt = box ? box.value.trim() : "";
+      if (!txt) { toast(kind === "item" ? "اكتب الصدقة كانت إيه" : "اكتب عملت إيه"); break; }
+      if (!Array.isArray(S.sadaqa.log[today])) S.sadaqa.log[today] = [];
+      S.sadaqa.log[today].push({ k: kind, t: txt });
+      save(); rerender(); toast("ربنا يتقبل منك"); break;
+    case "sdUndo":
+      var arr = S.sadaqa.log[today];
+      if (Array.isArray(arr)) { arr.splice(i, 1); if (!arr.length) delete S.sadaqa.log[today]; }
+      save(); rerender(); break;
     case "night": selNight = n; rerender(); break;
     case "nightDone":
       if (S.nights[n]) delete S.nights[n]; else S.nights[n] = true;
