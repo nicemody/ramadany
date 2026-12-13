@@ -607,7 +607,7 @@ var TITLES = {
   s5: ["وردي", "كل يوم شوية"],
   s6: ["«٣٠ يوم»", "سؤال كل يوم… وفي الآخر حكايتك"],
   s7: ["«أهل وسلام»", "مين لسه ما كلمتوش"],
-  s8: ["«صدقتي»", "جنيه كل يوم… يعمل حاجة"],
+  s8: ["«صدقتي»", "نقود، وعينية، وأفعال"],
   s9: ["«العشرة الأواخر»", "أحلى عشر ليالي"],
   s10: ["«ختمتي»", "القرآن كله في الشهر"],
   s11: ["ضبط", "بداية رمضان والبيانات"],
@@ -887,7 +887,6 @@ function r8() {
     var k = SADAQA_KINDS.filter(function (x) { return x.k === kind; })[0];
     var on = !!today[kind];
     return '<div class="card' + (on ? " on" : "") + '" style="display:flex;align-items:center;gap:12px' + (on ? ";border-color:rgba(227,195,107,.35)" : "") + '">' +
-      '<div class="chk" data-a="sd" data-k="' + kind + '">' + icon("coin", 14) + "</div>" +
       '<div style="flex:1"><div style="font-size:13.5px;font-weight:600">' + k.t + "</div>" +
       '<div style="font-size:11.5px;color:#8B97A8;line-height:1.6">' + k.d + "</div>" +
       '<div style="font-size:11px;margin-top:3px;color:' + (on ? "var(--ok)" : "#66748A") + '">' +
