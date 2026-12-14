@@ -1145,6 +1145,8 @@ function boot() {
   document.addEventListener("click", onAction);
   document.addEventListener("input", onInput);
   window.addEventListener("focus", function () { if (!current) renderHome(); });
+  /* زرار الرجوع في تطبيق الأندرويد: يقفل الشاشة المفتوحة بدل ما يخرج */
+  window.__back = function () { if (current) { close(); return true; } return false; };
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !current) renderHome(); });
 }
 
