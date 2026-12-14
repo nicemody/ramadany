@@ -30,6 +30,7 @@ jobs:
       - name: Build APK
         run: |
           set -euo pipefail
+          echo "ANDROID_HOME=$ANDROID_HOME"
           BT="$ANDROID_HOME/build-tools/34.0.0"
           AJ="$ANDROID_HOME/platforms/android-34/android.jar"
           W="$RUNNER_TEMP/apkbuild"
@@ -37,10 +38,9 @@ jobs:
           awk -v dir="$W" '/^===FILE:/{f=substr($0,9); next} f!=""{print >> (dir "/" f)}' apk/bundle.txt
           base64 -d "$W/icon.b64" > "$W/icon.png"
           base64 -d "$W/keystore.b64" > "$W/keystore.jks"
-          IM=$(command -v magick || command -v convert)
-          mkdir -p "$W/res/mipmap-xxxhdpi" "$W/res/mipmap-mdpi"
-          "$IM" "$W/icon.png" -resize 192x192 "$W/res/mipmap-xxxhdpi/ic_launcher.png"
-          "$IM" "$W/icon.png" -resize 48x48 "$W/res/mipmap-mdpi/ic_launcher.png"
+          mkdir -p "$W/res/mipmap-xxxhdpi"
+          cp "$W/icon.png" "$W/res/mipmap-xxxhdpi/ic_launcher.png"
+          echo "--- unpacked ---"; ls -la "$W"; head -c 80 "$W/MainActivity.java"
           cp index.html "$W/assets/index.html"
           cd "$W"
           "$BT/aapt2" compile --dir res -o res.zip
