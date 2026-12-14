@@ -312,28 +312,40 @@ function nextEvent(now) {
 }
 
 /* ---------- التقويم الهجري ---------- */
-var HIJ = new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura", {
-  day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo"
-});
-var HIJN = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {
-  day: "numeric", month: "numeric", year: "numeric", timeZone: "Africa/Cairo"
-});
-function hijriText(d) {
-  return HIJ.format(d).replace(/\s*هـ$/, "") + " هـ";
-}
+var HIJ_MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+  "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+var GREG_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+var HIJ_FMTS = (function () {
+  var out = [];
+  ["islamic-umalqura", "islamic", "islamic-civil"].forEach(function (cal) {
+    try { out.push(new Intl.DateTimeFormat("en-u-ca-" + cal, { day: "numeric", month: "numeric", year: "numeric", timeZone: "Africa/Cairo" })); } catch (e) {}
+  });
+  return out;
+})();
 function hijriNums(d) {
-  var o = {};
-  HIJN.formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
-  return { d: +o.day, m: +o.month, y: +o.year };
+  for (var i = 0; i < HIJ_FMTS.length; i++) {
+    try {
+      var o = {};
+      HIJ_FMTS[i].formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      var y = +o.year;
+      if (y > 1300 && y < 1600) return { d: +o.day, m: +o.month, y: y };
+    } catch (e) {}
+  }
+  return null;
+}
+function hijriText(d) {
+  var h = hijriNums(d);
+  if (!h || !h.m) return ar(d.getDate()) + " " + GREG_MONTHS[d.getMonth()] + " " + ar(d.getFullYear());
+  return ar(h.d) + " " + HIJ_MONTHS[h.m - 1] + " " + ar(h.y) + " هـ";
 }
 /* أول يوم في رمضان (تقديري، أم القرى) — نبحث حوالين النهاردة */
 function ramadanStart(now) {
   var base = startOfDay(now);
   for (var i = -40; i < 420; i++) {
     var d = addDays(base, i), h = hijriNums(d);
-    if (h.m === 9 && h.d === 1) return d;
+    if (h && h.m === 9 && h.d === 1) return d;
   }
-  return null;
+  return new Date(base.getFullYear() + (base.getMonth() > 5 ? 1 : 0), 1, 8);
 }
 
 /* ---------- الحالة ---------- */
