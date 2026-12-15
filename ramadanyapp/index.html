@@ -85,7 +85,7 @@ footer a{color:#6B7280;text-decoration:underline;text-underline-offset:2px}
   <p class="note">التحديث بيتثبت فوق النسخة القديمة وبيحافظ على بياناتك. والتطبيق بيشتغل من غير نت بعد التثبيت.</p>
 
   <footer>
-    <div class="hash">SHA-256 <span id="hash">8037af1b68d41127a7d26ebede5091bf3c29363c3582c4e23d7573a90d41201b</span></div>
+    <div class="hash">SHA-256 <span id="hash">e28198b14a601b957b834023809d7c9d198597479a73a1076c0f250c69f57ee0</span></div>
     <div>لو الزرار مشتغلش: <a href="../ramadany.apk" download>نزّل الملف مباشرة</a></div>
   </footer>
 </main>
@@ -134,6 +134,7 @@ footer a{color:#6B7280;text-decoration:underline;text-underline-offset:2px}
       if (d.date) document.getElementById('date').textContent = fmtDate(d.date);
       else if (d.date_ar) document.getElementById('date').textContent = d.date_ar;
       if (d.size) document.getElementById('size').textContent = (d.size / 1048576).toFixed(1) + ' ميجابايت';
+      if (d.sha256) document.getElementById('hash').textContent = d.sha256;
     })
     .catch(function(){});
 })();
