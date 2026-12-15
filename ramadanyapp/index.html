@@ -25,6 +25,15 @@ h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.3px;line-height:1.25;
 .dl:active{transform:scale(.99)}
 .dl svg{flex:0 0 auto}
 .hint{margin:12px 2px 0;font-size:12.5px;color:#6B7280;text-align:center;line-height:1.8}
+.steps{margin-top:18px;display:none}
+.steps.on{display:block;animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #E8E3D7;border-radius:13px;background:#fff;margin-bottom:9px}
+.step .n{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:#FBF4E2;border:1px solid #EDE0BE;color:#8A6410;font-size:14px;font-weight:700}
+.step b{display:block;font-size:14.5px;font-weight:600;line-height:1.55}
+.step small{display:block;font-size:12px;color:#6B7280;margin-top:2px;line-height:1.7}
+.first{margin:2px 2px 0;font-size:12px;color:#6B7280;line-height:1.85}
 .meta{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #E8E3D7;border-radius:13px;overflow:hidden;background:#fff}
 .meta div{padding:12px 14px;border-bottom:1px solid #EFEBE1}
 .meta div:nth-child(odd){border-left:1px solid #EFEBE1}
@@ -57,7 +66,13 @@ footer a{color:#6B7280;text-decoration:underline;text-underline-offset:2px}
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11"/><path d="M7.2 10.4 12 15.2l4.8-4.8"/><path d="M4.5 20.5h15"/></svg>
       نزّل التطبيق
     </a>
-    <p class="hint">لو المتصفح سألك، اختار «تنزيل»، وبعد ما يخلص افتح الملف واسمح بالتثبيت من هذا المصدر.</p>
+    <p class="hint" id="hint">لو المتصفح سألك، اختار «تنزيل».</p>
+
+    <div class="steps" id="steps">
+      <div class="step"><span class="n">١</span><div><b>نزّل التطبيق</b><small id="s1">التنزيل بيبدأ لوحده — استنى لحد ما يخلص.</small></div></div>
+      <div class="step"><span class="n">٢</span><div><b>افتح الملف من الإشعارات أو من «التنزيلات»</b><small>واختار «تثبيت».</small></div></div>
+      <p class="first">أول مرة بس المتصفح هيسألك تسمح بالتثبيت من هذا المصدر — اختار «سماح».</p>
+    </div>
 
     <div class="meta">
       <div><span>الإصدار</span><b id="ver">1.5</b></div>
@@ -82,7 +97,16 @@ footer a{color:#6B7280;text-decoration:underline;text-underline-offset:2px}
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
 
+  function showSteps(){
+    var box = document.getElementById('steps');
+    if (!box || box.classList.contains('on')) return;
+    box.classList.add('on');
+    var h = document.getElementById('hint');
+    if (h) h.textContent = 'بدأ التنزيل — كمّل الخطوتين دول.';
+  }
+
   btn.addEventListener('click', function(ev){
+    setTimeout(showSteps, 1200);
     if (!isAndroid) return; // plain download everywhere else
     ev.preventDefault();
     var intent = 'intent://nicemody.github.io/ramadany/ramadany.apk#Intent;scheme=https;'
