@@ -113,6 +113,28 @@ body{
 .row.on .tx{color:var(--mut);text-decoration:line-through;text-decoration-color:rgba(149,163,182,.5)}
 .x{width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:0;background:rgba(255,255,255,.05);
   color:#7A879A;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+/* ---------- دعواتي: قايمة وإضافة في حاجة واحدة ---------- */
+.duaWrap{padding:12px}
+.duaAdd{display:flex;gap:8px;align-items:stretch}
+.duaAdd .inp{flex:1;resize:none;min-height:54px;max-height:120px;line-height:1.5}
+.addBtn{flex:0 0 auto;padding:0 16px;border-radius:14px;border:0;font-family:inherit;font-size:13.5px;font-weight:700;
+  color:#1B1407;background:linear-gradient(135deg,#F6E3A8,#D9B45A);cursor:pointer;white-space:nowrap;
+  box-shadow:0 10px 22px -16px rgba(227,195,107,.9);transition:transform .12s}
+.addBtn:active{transform:scale(.97)}
+.duaSep{height:1px;background:rgba(255,255,255,.07);margin:13px 0 4px}
+.duaRow{margin:0;border-radius:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.05);padding:12px 0}
+.duaRow:last-child{border-bottom:0;padding-bottom:4px}
+.tally{display:flex;align-items:center;gap:5px;flex:0 0 auto;padding:3px;border-radius:12px;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.cnt{min-width:27px;text-align:center;font-size:15px;font-weight:700;color:var(--gold2);letter-spacing:.3px}
+.cnt.zero{color:#5C6979;font-weight:600}
+.cnt.pop{animation:pop .26s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+.cntBtn{width:31px;height:31px;flex:0 0 31px;border-radius:9px;border:1px solid rgba(227,195,107,.36);
+  background:rgba(227,195,107,.14);color:var(--gold2);font-size:19px;line-height:1;font-family:inherit;
+  display:grid;place-items:center;cursor:pointer;transition:transform .1s,background .15s}
+.cntBtn:active{transform:scale(.9);background:rgba(227,195,107,.3)}
+.duaRow .x{margin-inline-start:5px;opacity:.75;width:28px;flex:0 0 28px;height:28px}
 .inp{width:100%;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.09);color:var(--txt);font-family:inherit;font-size:14px;outline:none;resize:vertical}
 .inp:focus{border-color:rgba(227,195,107,.5)}
@@ -142,6 +164,36 @@ body{
 .streak{display:flex;gap:5px;margin-top:12px}
 .streak i{flex:1;height:26px;border-radius:7px;background:rgba(255,255,255,.06)}
 .streak i.on{background:linear-gradient(180deg,#F6E3A8,#C9A227)}
+.streak i.wirdToday{display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:#282009}
+/* ---------- أهل وسلام ---------- */
+.personModes{margin:10px 0 0;border:0;padding:0;min-width:0}
+.personModes legend{font-size:12px;color:var(--mut);padding:0;margin-bottom:6px}
+.personModes div{display:flex;gap:6px}
+.personModes label{display:flex;justify-content:center;align-items:center;gap:5px;flex:1;min-height:40px;white-space:nowrap;font-size:12px;cursor:pointer;background:var(--card);border:1px solid var(--line2);border-radius:11px}
+.personModes label:focus-within{border-color:var(--gold2)}
+.personModes input{accent-color:var(--gold);margin:0}
+.personModes input:checked + span{color:var(--gold2);font-weight:700}
+.personStats{display:flex;gap:9px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin:4px 0 8px}
+.personStats b{color:var(--gold2);margin-inline-start:3px}
+.personActions{display:flex;gap:8px}
+.personEntry{padding:10px 0 12px;border-bottom:1px solid var(--line2)}
+.personEntry:last-child{padding-bottom:0;border-bottom:0}
+.personName{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.personName strong{min-width:0;overflow-wrap:anywhere}
+.personLegacy{color:var(--mut);font-size:11px;margin-bottom:6px}
+.personActions .btn{flex:1;box-shadow:none;min-height:44px;padding:7px 9px;font-size:13px}
+.wirdCustom h3,.wirdHours h3{font-size:14px;margin:0 0 10px;color:var(--gold2)}
+.wirdHours summary{cursor:pointer;font-weight:600;color:var(--gold2)}
+.wirdTimeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.wirdTimeGrid label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
+.wirdTimeGrid input{min-width:0;color-scheme:dark;direction:ltr;text-align:center}
+.wirdHours .btn{margin-top:10px}
+.wirdHours p{margin:6px 0 0;font-size:12px;color:var(--mut)}
+.wirdCustom .wirdEntry{margin:0;padding:9px 0;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:none}
+.wirdCustom .wirdEntry:last-child{border:0;padding-bottom:0}
+.wirdEntry .tx{min-width:0;overflow-wrap:anywhere}
+.wirdEntry .btn.mini{min-height:44px;flex-shrink:0;white-space:nowrap}
+.wirdEntry .wirdMarked{border-color:rgba(132,207,155,.32);color:var(--ok);background:rgba(132,207,155,.08)}
 .nights{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .nights button{padding:11px 0;border-radius:13px;border:1px solid rgba(255,255,255,.07);
   background:rgba(255,255,255,.035);color:var(--mut);font-family:inherit;font-size:13px;cursor:pointer}
@@ -355,12 +407,7 @@ var DEF = {
   offset: 0,
   duas: [],
   goals: [],
-  people: [
-    { n: "أمي", r: "قعدة نص ساعة" },
-    { n: "أبويا", r: "مكالمة" },
-    { n: "أختي", r: "اطمن عليها" },
-    { n: "ابني", r: "خروجة" }
-  ],
+  people: [],
   sadaqa: { amt: 10, log: {} },
   wird: { target: 5, log: {} },
   q30: {},
@@ -377,6 +424,11 @@ function load() {
   } catch (e) { S = JSON.parse(JSON.stringify(DEF)); }
   ["duas", "goals", "people", "q30", "nights", "peopleLog"].forEach(function (k) {
     if (!S[k]) S[k] = Array.isArray(DEF[k]) ? [] : {};
+  });
+  // Drop only the four seeded entries; retain names the user added.
+  var seededPeople = [["أمي", "قعدة نص ساعة"], ["أبويا", "مكالمة"], ["أختي", "اطمن عليها"], ["ابني", "خروجة"]];
+  S.people = S.people.filter(function (person) {
+    return !seededPeople.some(function (seed) { return person.n === seed[0] && person.r === seed[1]; });
   });
   if (!S.sadaqa) S.sadaqa = { amt: 10, log: {} };
   if (typeof S.sadaqa.amt !== "number") S.sadaqa.amt = 10;
@@ -395,6 +447,11 @@ function load() {
   });
   if (!S.wird) S.wird = { target: 5, log: {} };
   if (!S.wird.log) S.wird.log = {};
+  if (!Array.isArray(S.wird.daily)) S.wird.daily = [];
+  if (!S.wird.dailyLog) S.wird.dailyLog = {};
+  if (!S.wird.hours || timeMins(S.wird.hours.from) === null || timeMins(S.wird.hours.to) === null) {
+    S.wird.hours = { from: "00:00", to: "23:59" };
+  }
   if (!S.khatma) S.khatma = { read: 0, total: 604 };
   if (typeof S.offset !== "number") S.offset = 0;
   return S;
@@ -525,6 +582,11 @@ function heroState(now) {
 var RING_C = 2 * Math.PI * 92;
 function tickHero() {
   var now = new Date(), hs = heroState(now);
+  if (current === "s5" && $("#wirdTodayStrip")) {
+    var dayState = wirdDay(now);
+    if ($("#wirdTodayStrip").getAttribute("data-state") !== dayState.key + ":" + dayState.active)
+      rerenderDailyWirds(true);
+  }
   var ring = $("#ring");
   if (!ring) return;
   var left = hs.target - now, span = hs.target - hs.from;
@@ -581,11 +643,12 @@ function tileSubs(now) {
   var gd = S.goals.filter(function (g) { return g.done; }).length;
   sub.s4 = S.goals.length ? ar(gd) + " من " + ar(S.goals.length) + " خلصوا" : "حدّد أول هدف";
   var today = ymd(now);
-  sub.s5 = S.wird.log[today] ? "خلصت ورد النهاردة ✓" : "النهاردة " + ar(S.wird.target) + " صفحات";
+  var wirdDate = wirdDay(now);
+  sub.s5 = !S.wird.daily.length ? "ضيف أول ورد يومي" : wirdDayComplete(wirdDate.key) ? "ورد اليوم تم ✓" : ar(S.wird.daily.length) + " ورد في قايمتك";
   var answeredDays = Object.keys(S.q30).filter(function (k) { return (S.q30[k] || "").trim(); }).length;
   sub.s6 = answeredDays ? ar(answeredDays) + " يوم متسجل" : "سؤال كل يوم";
-  var left = S.people.filter(function (p) { return !S.peopleLog[p.n]; }).length;
-  sub.s7 = left ? ar(left) + " لسه ما كلمتهمش" : "كلهم اتكلمت معاهم";
+  var contacts = peopleCounts();
+  sub.s7 = S.people.length ? ar(contacts.calls) + " مكالمة · " + ar(contacts.visits) + " زيارة" : "ضيف أول شخص";
   var st8 = sadaqaToday(now);
   sub.s8 = st8.all ? "النهاردة " + ar(st8.all) + " صدقة" : "لسه ما تصدقتش النهاردة";
   var nDone = Object.keys(S.nights).filter(function (k) { return S.nights[k]; }).length;
@@ -626,7 +689,7 @@ var TITLES = {
   s4: ["أهدافي في رمضان", "حاجات صغيرة… تفرق"],
   s5: ["وردي", "كل يوم شوية"],
   s6: ["«٣٠ يوم»", "سؤال كل يوم… وفي الآخر حكايتك"],
-  s7: ["«أهل وسلام»", "مين لسه ما كلمتوش"],
+  s7: ["«أهل وسلام»", "سجّل مكالماتك وزياراتك"],
   s8: ["«صدقتي»", "نقود، وعينية، وأفعال"],
   s9: ["«العشرة الأواخر»", "أحلى عشر ليالي"],
   s10: ["«ختمتي»", "القرآن كله في الشهر"],
@@ -696,25 +759,29 @@ function r2() {
 }
 
 /* ---------- ٣ دعواتي ---------- */
-var duaFilter = "all";
+function duaRow(x) {
+  var n = x.d.n || 0;
+  return '<div class="row duaRow' + (x.d.done ? " on" : "") + '">' +
+    '<div class="chk" data-a="tglDua" data-i="' + x.i + '">' + icon("heart", 14) + "</div>" +
+    '<div class="tx" data-a="tglDua" data-i="' + x.i + '">' + esc(x.d.t) +
+    "<small>" + (x.d.done ? "آمين · " + x.d.d : ymd(new Date(x.d.at))) + "</small></div>" +
+    '<div class="tally">' +
+      '<span class="cnt num' + (n ? "" : " zero") + '">' + ar(n) + "</span>" +
+      '<button class="cntBtn" data-a="duaPlus" data-i="' + x.i + '">+</button>' +
+    "</div>" +
+    '<button class="x" data-a="delDua" data-i="' + x.i + '">×</button></div>';
+}
 function r3() {
   var list = S.duas.map(function (d, i) { return { d: d, i: i }; });
-  if (duaFilter === "wait") list = list.filter(function (x) { return !x.d.done; });
-  if (duaFilter === "done") list = list.filter(function (x) { return x.d.done; });
-  var html = '<div class="tabs">' +
-    '<button data-a="df" data-v="all" class="' + (duaFilter === "all" ? "on" : "") + '">الكل</button>' +
-    '<button data-a="df" data-v="wait" class="' + (duaFilter === "wait" ? "on" : "") + '">بدعي</button>' +
-    '<button data-a="df" data-v="done" class="' + (duaFilter === "done" ? "on" : "") + '">اتحققت</button></div>';
-  html += '<div class="card" style="padding:12px">' +
-    '<textarea class="inp" id="duaIn" rows="2" placeholder="اكتب دعوتك… زي: ربنا يوفقني في الشغل"></textarea>' +
-    '<button class="btn" data-a="addDua" style="margin-top:10px">ضيف دعوة</button></div>';
-  html += list.length ? list.map(function (x) {
-    return '<div class="row' + (x.d.done ? " on" : "") + '">' +
-      '<div class="chk" data-a="tglDua" data-i="' + x.i + '">' + icon("heart", 14) + "</div>" +
-      '<div class="tx" data-a="tglDua" data-i="' + x.i + '">' + esc(x.d.t) +
-      "<small>" + (x.d.done ? "آمين · " + x.d.d : ymd(new Date(x.d.at))) + "</small></div>" +
-      '<button class="x" data-a="delDua" data-i="' + x.i + '">×</button></div>';
-  }).join("") : '<div class="empty">لسه مفيش دعوات.<br>اكتب أول حاجة نفسك فيها.</div>';
+  var html = '<div class="card duaWrap">' +
+    '<div class="duaAdd">' +
+      '<textarea class="inp" id="duaIn" rows="1" placeholder="اكتب دعوة جديدة… زي: ربنا يوفقني في الشغل"></textarea>' +
+      '<button class="addBtn" data-a="addDua">ضيف دعوة</button>' +
+    "</div>" +
+    '<div class="duaSep"></div>' +
+    (list.length ? '<div class="duaList">' + list.map(duaRow).join("") + "</div>"
+      : '<div class="empty">لسه مفيش دعوات.<br>اكتب أول حاجة نفسك فيها.</div>') +
+    "</div>";
   return html;
 }
 
@@ -740,33 +807,73 @@ function r4() {
 }
 
 /* ---------- ٥ وردي ---------- */
+function timeMins(value) {
+  if (typeof value !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
+  return Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+}
+function wirdDay(now) {
+  var start = timeMins(S.wird.hours.from), end = timeMins(S.wird.hours.to);
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var day = startOfDay(now);
+  if (mins < start) day = addDays(day, -1);
+  return { date: day, key: ymd(day), active: (mins - start + 1440) % 1440 <= (end - start + 1440) % 1440 };
+}
+function renderWirdHours() {
+  return '<details class="card wirdHours" id="wirdHours"><summary>ظبط ميعاد يومك</summary>' +
+    '<p>ميعادك: من <bdi>' + ar(S.wird.hours.from) + '</bdi> لحد <bdi>' + ar(S.wird.hours.to) + '</bdi></p>' +
+    '<div class="wirdTimeGrid"><label>من الساعة<input class="inp" type="time" id="wirdFrom" value="' + S.wird.hours.from + '"></label>' +
+    '<label>لحد الساعة<input class="inp" type="time" id="wirdTo" value="' + S.wird.hours.to + '"></label></div>' +
+    '<p>تقدر تخلي يومك يعدّي نص الليل، زي من ٠٤:٠٠ لحد ٠٣:٥٩. تسجيل الورد بيكون في المدة دي.</p>' +
+    '<button class="btn mini" data-a="saveWirdHours">احفظ الميعاد</button></details>';
+}
+function rerenderDailyWirds(preserveTimes) {
+  var draft = $("#dailyWirdIn").value;
+  var expanded = $("#wirdHours").open;
+  var from = $("#wirdFrom").value, to = $("#wirdTo").value;
+  rerender();
+  $("#dailyWirdIn").value = draft;
+  $("#wirdHours").open = expanded;
+  if (preserveTimes) { $("#wirdFrom").value = from; $("#wirdTo").value = to; }
+}
+function wirdDayComplete(day) {
+  var entries = S.wird.daily.filter(function (item) { return item.start <= day; });
+  if (!entries.length) return !!S.wird.log[day];
+  var checks = S.wird.dailyLog[day];
+  return !!checks && entries.every(function (item) { return !!checks[item.id]; });
+}
+function renderDailyWirds(day) {
+  var checks = S.wird.dailyLog[day.key] || {};
+  return '<div class="card wirdCustom"><h3>الورد اليومي</h3>' +
+    '<div class="duaAdd"><input class="inp" id="dailyWirdIn" aria-label="ورد يومي جديد" placeholder="اكتب ورد يومي">' +
+    '<button class="addBtn" data-a="addDailyWird">ضيف ورد</button></div>' +
+    (day.active ? '' : '<p class="hint">ميعاد يومك خلص. تقدر تسجّل الورد مع بداية يومك الجديد.</p>') +
+    (S.wird.daily.length ? '<div class="duaSep"></div>' + S.wird.daily.map(function (item, i) {
+      var marked = item.start <= day.key && !!checks[item.id];
+      return '<div class="row wirdEntry"><div class="tx">' + esc(item.t) + '</div>' +
+        '<button class="btn mini ghost' + (marked ? " wirdMarked" : "") + '" data-a="markDailyWird" data-i="' + i +
+        '" aria-pressed="' + marked + '"' + (!day.active || item.start > day.key ? ' disabled' : '') + '>' + (marked ? "✓ تم النهاردة" : "تم النهاردة") + '</button></div>';
+    }).join("") : '<div class="empty">لسه مفيش ورد يومي في القايمة.</div>') + '</div>';
+}
 function wirdStreak(now) {
   var n = 0, d = startOfDay(now);
-  while (S.wird.log[ymd(d)]) { n++; d = addDays(d, -1); }
+  while (wirdDayComplete(ymd(d))) { n++; d = addDays(d, -1); }
   return n;
 }
 function r5() {
-  var now = new Date(), today = ymd(now);
-  var done = !!S.wird.log[today];
+  var day = wirdDay(new Date()), now = day.date, today = day.key;
   var days = [];
-  for (var i = 13; i >= 0; i--) { var d = addDays(now, -i); days.push({ k: ymd(d), on: !!S.wird.log[ymd(d)], d: d }); }
-  var html = '<div class="card" style="text-align:center">' +
-    '<div style="font-size:12px;color:var(--mut)">ورد النهاردة</div>' +
-    '<div style="display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0 4px">' +
-    '<button class="x" data-a="wirdDown" style="font-size:20px">−</button>' +
-    '<div><b class="num" style="font-size:34px;color:var(--gold2)">' + ar(S.wird.target) + "</b>" +
-    '<div style="font-size:11px;color:var(--mut)">صفحة</div></div>' +
-    '<button class="x" data-a="wirdUp" style="font-size:20px">+</button></div>' +
-    '<button class="btn' + (done ? " ghost" : "") + '" data-a="wirdDone" style="margin-top:12px">' + (done ? "خلصت ✓ (دوس للتراجع)" : "خلصت وردي النهاردة") + "</button>" +
-    "</div>";
-  html += '<div class="card">' +
+  for (var i = 13; i >= 0; i--) { var d = addDays(now, -i); days.push({ k: ymd(d), on: wirdDayComplete(ymd(d)), d: d }); }
+  var html = renderWirdHours() + '<div class="card">' +
     '<div style="display:flex;justify-content:space-between;align-items:baseline">' +
     '<span style="font-size:13px;color:var(--mut)">أيام ورا بعض</span>' +
     '<b class="num" style="color:var(--gold2)">' + ar(wirdStreak(now)) + " يوم</b></div>" +
-    '<div class="streak">' + days.map(function (d) { return '<i class="' + (d.on ? "on" : "") + '" title="' + d.k + '"></i>'; }).join("") + "</div>" +
+    '<div class="streak" id="wirdTodayStrip" data-state="' + today + ":" + day.active + '">' + days.map(function (d) {
+      var check = d.on && d.k === today;
+      return '<i class="' + (d.on ? "on" : "") + (check ? " wirdToday" : "") + '" title="' + d.k + '">' + (check ? "✓" : "") + '</i>';
+    }).join("") + "</div>" +
     '<div style="display:flex;justify-content:space-between;font-size:10px;color:#66748A;margin-top:5px"><span>قبل أسبوعين</span><span>النهاردة</span></div>' +
     "</div>";
-  html += '<p class="hint">الورد مش لازم يكون قرآن بس — صفحة واحدة كل يوم تكفي تبدأ.</p>';
+  html += renderDailyWirds(day);
   return html;
 }
 
@@ -839,29 +946,33 @@ function buildStory() {
 }
 
 /* ---------- ٧ أهل وسلام ---------- */
+function peopleCounts() {
+  return S.people.reduce(function (total, person) {
+    total.calls += person.calls || 0;
+    total.visits += person.visits || 0;
+    return total;
+  }, { calls: 0, visits: 0 });
+}
 function r7() {
-  var pending = S.people.filter(function (p) { return !S.peopleLog[p.n]; });
-  var html = '<div class="card" style="display:flex;justify-content:space-between;align-items:center">' +
-    "<div><div style=\"font-size:12px;color:var(--mut)\">لسه ما كلمتهمش</div>" +
-    '<div class="num" style="font-size:26px;font-weight:700;color:var(--gold2)">' + ar(pending.length) + "</div></div>" +
-    '<div style="font-size:11.5px;color:var(--mut);max-width:52%;text-align:left;line-height:1.7">مكالمة واحدة بتفرق أكتر من رسالة</div></div>';
-  html += S.people.map(function (p, i) {
-    var done = S.peopleLog[p.n];
-    return '<div class="row' + (done ? " on" : "") + '">' +
-      '<div class="tx"><b style="font-weight:600">' + esc(p.n) + "</b><small>" + (done ? "كلمته " + done : esc(p.r || "")) + "</small></div>" +
-      '<button class="btn mini' + (done ? " ghost" : "") + '" data-a="call" data-i="' + i + '">' + (done ? "تراجع" : "كلمته") + "</button></div>";
-  }).join("");
-  html += '<div class="card" style="padding:12px;margin-top:4px">' +
-    '<input class="inp" id="pIn" placeholder="ضيف حد… زي: صاحبي حسن" style="margin-bottom:10px">' +
-    '<button class="btn ghost" data-a="addPerson">ضيف</button></div>';
-  if (pending.length) {
-    var n = pending[0].n;
-    var msg = "سلام يا " + n + "، وحشتني والله. رمضان كريم عليك وعلى اللي حواليك. قلت أخد خبرك وأطمن عليك.";
-    html += '<div class="card" style="margin-top:12px"><div style="font-size:11px;color:var(--mut);margin-bottom:6px">رسالة جاهزة لـ ' + esc(n) + "</div>" +
-      '<div style="font-size:14px;line-height:1.9">' + esc(msg) + "</div>" +
-      '<button class="btn ghost" data-a="copyMsg" data-t="' + esc(msg) + '" style="margin-top:10px">انسخ الرسالة</button></div>';
-  }
-  return html;
+  return '<div class="card peopleCard"><input class="inp" id="pIn" aria-label="اسم الشخص" placeholder="اسم الشخص">' +
+    '<fieldset class="personModes"><legend>هتسجّل إيه للشخص ده؟</legend><div>' +
+    [["call", "مكالمة"], ["visit", "زيارة"], ["both", "الاتنين"]].map(function (choice) {
+      return '<label><input type="radio" name="personMode" value="' + choice[0] + '"><span>' + choice[1] + '</span></label>';
+    }).join("") + '</div></fieldset>' +
+    '<button class="btn" data-a="addPerson" style="margin-top:10px">ضيف شخص</button>' +
+    (S.people.length ? '<div class="duaSep"></div>' + S.people.map(function (p, i) {
+      var calls = p.calls || 0, visits = p.visits || 0;
+      var logged = Object.prototype.hasOwnProperty.call(S.peopleLog, p.n) && S.peopleLog[p.n];
+      return '<div class="personEntry">' +
+        '<div class="personName"><strong>' + esc(p.n) + '</strong></div>' +
+        '<div class="personStats"><span>إجمالي الاتصالات <b class="num personCalls">' + ar(calls) +
+        '</b></span><span>إجمالي الزيارات <b class="num personVisits">' + ar(visits) + '</b></span></div>' +
+        (logged ? '<div class="personLegacy">تواصل سابق · <bdi>' + esc(String(logged)) + '</bdi></div>' : '') +
+        '<div class="personActions">' +
+        (p.mode !== "visit" ? '<button type="button" class="btn ghost" aria-label="سجّل اتصال" data-a="personCall" data-i="' + i + '">+ اتصال</button>' : '') +
+        (p.mode !== "call" ? '<button type="button" class="btn ghost" aria-label="سجّل زيارة" data-a="personVisit" data-i="' + i + '">+ زيارة</button>' : '') +
+        '</div></div>';
+    }).join("") : '<div class="empty">لسه مفيش أشخاص في القايمة.</div>') + '</div>';
 }
 
 /* ---------- ٨ صدقتي ---------- */
@@ -1051,12 +1162,24 @@ function onAction(e) {
 
   switch (a) {
     case "d2": dayOffset2 = +v; rerender(); break;
-    case "df": duaFilter = v; rerender(); break;
     case "addDua":
       var dt = $("#duaIn").value.trim();
       if (!dt) { toast("اكتب الدعوة الأول"); break; }
-      S.duas.unshift({ t: dt, at: now.getTime(), done: false, d: null });
+      S.duas.unshift({ t: dt, at: now.getTime(), done: false, d: null, n: 0 });
       save(); rerender(); toast("ربنا يتقبل"); break;
+    case "duaPlus":
+      if (!S.duas[i]) break;
+      S.duas[i].n = (S.duas[i].n || 0) + 1;
+      save();
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      var drow = el.closest ? el.closest(".row") : null;
+      var dcnt = drow && drow.querySelector(".cnt");
+      if (dcnt) {
+        dcnt.textContent = ar(S.duas[i].n);
+        dcnt.classList.remove("zero");
+        dcnt.classList.remove("pop"); void dcnt.offsetWidth; dcnt.classList.add("pop");
+      }
+      break;
     case "tglDua":
       S.duas[i].done = !S.duas[i].done;
       S.duas[i].d = S.duas[i].done ? ymd(now) : null;
@@ -1069,11 +1192,28 @@ function onAction(e) {
       save(); rerender(); toast("اتضاف"); break;
     case "tglGoal": S.goals[i].done = !S.goals[i].done; save(); rerender(); if (S.goals[i].done) toast("خطوة لفوق"); break;
     case "delGoal": S.goals.splice(i, 1); save(); rerender(); break;
-    case "wirdUp": S.wird.target = Math.min(60, S.wird.target + 1); save(); rerender(); break;
-    case "wirdDown": S.wird.target = Math.max(1, S.wird.target - 1); save(); rerender(); break;
-    case "wirdDone":
-      if (S.wird.log[today]) delete S.wird.log[today]; else S.wird.log[today] = S.wird.target;
-      save(); rerender(); if (S.wird.log[today]) toast("تمام، ورد النهاردة خلص"); break;
+    case "saveWirdHours":
+      var from = $("#wirdFrom").value, to = $("#wirdTo").value;
+      if (timeMins(from) === null || timeMins(to) === null) { toast("اختار ميعاد بداية ونهاية اليوم"); break; }
+      S.wird.hours = { from: from, to: to };
+      save(); rerenderDailyWirds(false); toast("ميعاد يومك اتحفظ"); break;
+    case "addDailyWird":
+      var wt = $("#dailyWirdIn").value.trim();
+      if (!wt) { toast("اكتب الورد الأول"); break; }
+      var addDay = wirdDay(now);
+      var firstDay = addDay.active ? addDay.key : ymd(addDays(addDay.date, 1));
+      S.wird.daily.push({ id: S.wird.daily.length + 1, t: wt, start: firstDay });
+      $("#dailyWirdIn").value = "";
+      save(); rerenderDailyWirds(true); toast("الورد اتضاف"); break;
+    case "markDailyWird":
+      var wd = wirdDay(now), entry = S.wird.daily[i];
+      if (!entry || !wd.active || entry.start > wd.key) break;
+      var itemId = entry.id;
+      var checks = S.wird.dailyLog[wd.key] || (S.wird.dailyLog[wd.key] = {});
+      if (checks[itemId]) delete checks[itemId]; else checks[itemId] = true;
+      save(); rerenderDailyWirds(true);
+      if (wirdDayComplete(wd.key)) toast("ورد يومك كله تم ✓");
+      break;
     case "qPrev": qDay = Math.max(1, qDay - 1); rerender(); break;
     case "qNext": qDay = Math.min(30, qDay + 1); rerender(); break;
     case "qJump": qDay = i; rerender(); break;
@@ -1088,15 +1228,25 @@ function onAction(e) {
         if ((S.q30[k] || "").trim()) { lines.push("يوم " + k + " — " + QUESTIONS[k - 1]); lines.push(S.q30[k].trim()); lines.push(""); }
       });
       copyText(lines.join("\n")); break;
-    case "call":
-      var nm = S.people[i].n;
-      if (S.peopleLog[nm]) delete S.peopleLog[nm]; else S.peopleLog[nm] = today;
-      save(); rerender(); if (S.peopleLog[nm]) toast("ربنا يبارك فيك"); break;
+    case "personCall":
+    case "personVisit":
+      var person = S.people[i];
+      if (!person || (a === "personCall" && person.mode === "visit") || (a === "personVisit" && person.mode === "call")) break;
+      var personField = a === "personCall" ? "calls" : "visits";
+      person[personField] = (person[personField] || 0) + 1;
+      var nameDraft = $("#pIn").value;
+      var draftMode = $('input[name="personMode"]:checked');
+      var draftModeValue = draftMode && draftMode.value;
+      save(); rerender(); $("#pIn").value = nameDraft;
+      if (draftModeValue) $('input[name="personMode"][value="' + draftModeValue + '"]').checked = true;
+      toast(a === "personCall" ? "المكالمة اتسجلت" : "الزيارة اتسجلت"); break;
     case "addPerson":
       var pn = $("#pIn").value.trim();
       if (!pn) { toast("اكتب الاسم"); break; }
-      S.people.push({ n: pn, r: "" }); save(); rerender(); break;
-    case "copyMsg": copyText(el.getAttribute("data-t")); break;
+      if (S.people.some(function (p) { return p.n === pn; })) { toast("الشخص ده موجود في القايمة"); break; }
+      var selectedMode = $('input[name="personMode"]:checked');
+      if (!selectedMode) { toast("اختار مكالمة أو زيارة أو الاتنين"); break; }
+      S.people.push({ n: pn, mode: selectedMode.value, calls: 0, visits: 0 }); save(); rerender(); break;
     case "sdUp": S.sadaqa.amt = Math.min(5000, S.sadaqa.amt + 5); save(); rerender(); break;
     case "sdDown": S.sadaqa.amt = Math.max(1, S.sadaqa.amt - 5); save(); rerender(); break;
     case "sdMoney":
