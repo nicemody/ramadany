@@ -1000,7 +1000,9 @@ var TITLES = {
 };
 
 var navStack = [];
+var qEntered = "cover";
 function open(id) {
+  if (id === "s13") qEntered = qIntro ? "cover" : "page";
   if (current && current !== id) navStack.push(current);
   openScreen(id);
 }
@@ -1025,7 +1027,7 @@ function goHome() {
 }
 /* خطوة واحدة لورا: الشاشة اللي قبلها، ولو مفيش تاريخ نرجع للرئيسية */
 function back() {
-  if (current === "s13" && !qIntro) { qIntro = true; openScreen("s13"); return true; }
+  if (current === "s13" && !qIntro && qEntered === "cover") { qIntro = true; openScreen("s13"); return true; }
   if (navStack.length) { var prev = navStack.pop(); openScreen(prev); return true; }
   if (current) { goHome(); return true; }
   return false;
@@ -1930,7 +1932,7 @@ function onAction(e) {
       save(); rerender();
       toast(qNew ? "الصفحة اتحسبت في ختمتك" : "الصفحة دي متحسبة قبل كده");
       break;
-    case "openQuran": open("s13"); break;
+    case "openQuran": qIntro = false; open("s13"); break;
     case "night": selNight = n; rerenderNight(); break;
     case "nightItem":
       var nightChecks = nightChecksOf(n), nightK = el.getAttribute("data-k");
