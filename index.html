@@ -281,6 +281,8 @@ body{
 .khSub{font-size:11.5px;color:var(--mut);margin-top:10px}
 .khToday{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--mut)}
 .khToday .khDone{color:var(--ok)}
+.khToday b{font-size:13.5px;font-weight:700;color:var(--gold2);margin:0 2px}
+.khToday .khDone b{color:var(--ok)}
 .khLeft{text-align:center;margin-bottom:13px}
 .khLeftL{font-size:12px;color:var(--mut)}
 .khLeftV{font-size:21px;font-weight:700;color:var(--gold2);margin-top:3px;letter-spacing:.3px}
@@ -1573,8 +1575,8 @@ function r10() {
       : '<div class="khLeftDone">خلصت مطلوب النهاردة ✓</div>') + '</div>' +
     '<button class="btn" data-a="read" data-v="1">قريت صفحة</button>' +
     '<button class="btn ghost" data-a="openQuran" style="margin-top:8px;font-size:13.5px;padding:13px">' + ((S.quran && S.quran.last > 1) ? "كمّل من صفحة " + ar(S.quran.last) : "افتح المصحف واقرا") + '</button>' +
-    '<div class="khToday"><span class="' + (target && todayRead >= target ? "khDone" : "") + '">قريت النهاردة ' +
-    ar(todayRead) + (target && todayRead >= target ? " ✓" : "") + "</span>" +
+    '<div class="khToday"><span class="' + (target && todayRead >= target ? "khDone" : "") + '">قريت النهاردة <b class="num">' +
+    ar(todayRead) + "</b>" + (target && todayRead >= target ? " ✓" : "") + "</span>" +
     '<button class="linkBtn" data-a="read" data-v="-1">رجّع صفحة</button></div></div>';
   html += '<p class="hint">الحساب بيمشي لوحده: الفاضل بيقل كل ما تقرا، ولو فوّت يوم بيعلى شوية في اليوم اللي بعده.</p>';
   return html;
@@ -1891,7 +1893,17 @@ function onAction(e) {
       var arr = S.sadaqa.log[today];
       if (Array.isArray(arr)) { arr.splice(i, 1); if (!arr.length) delete S.sadaqa.log[today]; }
       save(); rerender(); break;
-    case "qFromStart": qIntro = false; qGoPage(1); break;
+    case "qFromStart": {
+      if (!confirm("هتبدأ ختمة جديدة وتصفّر العدّاد؟")) break;
+      S.khatma.read = 0;
+      S.khatma.log = {};
+      S.khatma.day = null;
+      if (S.quran) { S.quran.done = {}; S.quran.last = 1; }
+      save();
+      qIntro = false; qGoPage(1);
+      toast("ختمة جديدة — ربنا يوفقك");
+      break;
+    }
     case "qResume": qIntro = false; qGoPage((S.quran && S.quran.last) || 1); break;
     case "quranPrev": qGoPage((S.quran.last || 1) - 1); break;
     case "quranNext": qGoPage((S.quran.last || 1) + 1); break;
