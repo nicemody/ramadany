@@ -281,6 +281,10 @@ body{
 .khSub{font-size:11.5px;color:var(--mut);margin-top:10px}
 .khToday{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11.5px;color:var(--mut)}
 .khToday .khDone{color:var(--ok)}
+.khLeft{text-align:center;margin-bottom:13px}
+.khLeftL{font-size:12px;color:var(--mut)}
+.khLeftV{font-size:21px;font-weight:700;color:var(--gold2);margin-top:3px;letter-spacing:.3px}
+.khLeftDone{font-size:15.5px;font-weight:600;color:var(--ok)}
 .linkBtn{border:0;background:none;color:var(--gold2);font-family:inherit;font-size:11.5px;padding:6px 2px;
   cursor:pointer;text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .goalTally{display:flex;align-items:baseline;gap:4px;flex:0 0 auto;padding:5px 10px;border-radius:11px;
@@ -403,6 +407,7 @@ body.light .qSrc,body.light .hdSrc{border-top-color:rgba(28,24,14,.10)}
 body.light .qIntroLast{color:#6F7B8B}
 body.light .tfBody,body.light .hdMeaning{color:#2A313B}
 body.light .hdRawi,body.light .hdIntro,body.light .khSub,body.light .khToday{color:#6F7B8B}
+body.light .khLeftL{color:#6F7B8B}
 body.light .qSel{background:#FFFFFF;border-color:rgba(28,24,14,.14);color:var(--txt)}
 body.light .wirdTimeGrid input{color-scheme:light}
 body.light .badge{background:rgba(44,122,75,.10);border-color:rgba(44,122,75,.28)}
@@ -992,7 +997,12 @@ var TITLES = {
   answers: ["إجاباتك", "كل يوم سؤاله وإجابته"]
 };
 
+var navStack = [];
 function open(id) {
+  if (current && current !== id) navStack.push(current);
+  openScreen(id);
+}
+function openScreen(id) {
   current = id;
   var t = TITLES[id] || ["", ""];
   if (id === "story") { var gn = (S.giftName || "").trim(); if (gn) t = ["حكاية " + gn + " في رمضان", "من إجاباته على أسئلة الشهر"]; }
@@ -1004,12 +1014,19 @@ function open(id) {
   $("#screen").scrollTop = 0;
   if (id === "s1") tickHero();
 }
-function close() {
-  if (current === "tafsir") { open("s13"); return; }
+function goHome() {
   qIntro = true;
+  navStack.length = 0;
   $("#screen").classList.remove("open");
   current = null;
   renderHome();
+}
+/* خطوة واحدة لورا: الشاشة اللي قبلها، ولو مفيش تاريخ نرجع للرئيسية */
+function back() {
+  if (current === "s13" && !qIntro) { qIntro = true; openScreen("s13"); return true; }
+  if (navStack.length) { var prev = navStack.pop(); openScreen(prev); return true; }
+  if (current) { goHome(); return true; }
+  return false;
 }
 
 /* ---------- ١ عداد الفطار والسحور ---------- */
@@ -1543,6 +1560,7 @@ function r10() {
   var left = Math.max(0, total - read), pct = Math.round(read / total * 100);
   var day = khatmaToday(ri), target = day.target;
   var todayRead = (S.khatma.log && S.khatma.log[ymd(new Date())]) || 0;
+  var rem = Math.max(0, target - todayRead);
   var daysLeft = khatmaDaysLeft(ri);
   var html = '<div class="card" style="text-align:center">' +
     '<div class="khBig">قريت <b class="num">' + ar(read) + '</b> <span>من ' + ar(total) + ' صفحة</span></div>' +
@@ -1550,15 +1568,15 @@ function r10() {
     '<div class="khSub">' + (left ? "فاضللك " + ar(left) + " صفحة · فاضل " + ar(daysLeft) + " يوم في الشهر"
       : "ختمت القرآن كله، ربنا يتقبل منك") + "</div></div>";
   html += '<div class="card">' +
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">' +
-    '<span style="font-size:13px;color:var(--mut)">النهاردة المطلوب</span>' +
-    '<b class="num" style="font-size:17px;color:var(--gold2)">' + ar(target) + ' صفحة</b></div>' +
+    '<div class="khLeft">' + (rem > 0
+      ? '<div class="khLeftL">فاضل النهاردة</div><div class="khLeftV num">' + ar(rem) + ' من ' + ar(target) + '</div>'
+      : '<div class="khLeftDone">خلصت مطلوب النهاردة ✓</div>') + '</div>' +
     '<button class="btn" data-a="read" data-v="1">قريت صفحة</button>' +
     '<button class="btn ghost" data-a="openQuran" style="margin-top:8px;font-size:13.5px;padding:13px">' + ((S.quran && S.quran.last > 1) ? "كمّل من صفحة " + ar(S.quran.last) : "افتح المصحف واقرا") + '</button>' +
     '<div class="khToday"><span class="' + (target && todayRead >= target ? "khDone" : "") + '">قريت النهاردة ' +
-    ar(todayRead) + " من " + ar(target) + (target && todayRead >= target ? " ✓" : "") + "</span>" +
+    ar(todayRead) + (target && todayRead >= target ? " ✓" : "") + "</span>" +
     '<button class="linkBtn" data-a="read" data-v="-1">رجّع صفحة</button></div></div>';
-  html += '<p class="hint">الحساب بيمشي لوحده: المطلوب بيقل كل ما تقرا، ولو فوّت يوم بيعلى شوية في اليوم اللي بعده.</p>';
+  html += '<p class="hint">الحساب بيمشي لوحده: الفاضل بيقل كل ما تقرا، ولو فوّت يوم بيعلى شوية في اليوم اللي بعده.</p>';
   return html;
 }
 
@@ -1950,7 +1968,7 @@ function onAction(e) {
     case "offDown": S.offset = Math.max(-3, S.offset - 1); save(); rerender(); break;
     case "reset":
       if (confirm("هتمسح كل الدعوات والأهداف والإجابات. متأكد؟")) {
-        localStorage.removeItem(KEY); load(); close(); toast("اتمسحت");
+        localStorage.removeItem(KEY); load(); goHome(); toast("اتمسحت");
       }
       break;
   }
@@ -1976,7 +1994,7 @@ function boot() {
   applyTheme();
   renderHome();
   setInterval(tickHero, 1000);
-  $("#back").onclick = close;
+  $("#back").onclick = back;
   document.addEventListener("click", onAction);
   var lpTimer = null;
   function lpClear() { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } }
@@ -2002,7 +2020,7 @@ function boot() {
   document.addEventListener("input", onInput);
   window.addEventListener("focus", function () { if (!current) renderHome(); });
   /* زرار الرجوع في تطبيق الأندرويد: يقفل الشاشة المفتوحة بدل ما يخرج */
-  window.__back = function () { if (current) { close(); return true; } return false; };
+  window.__back = function () { return back(); };
   document.addEventListener("visibilitychange", function () { if (!document.hidden && !current) renderHome(); });
 }
 
