@@ -1578,7 +1578,7 @@ function r10() {
       ? '<div class="khLeftL">فاضل النهاردة</div><div class="khLeftV num">' + ar(rem) + ' من ' + ar(target) + '</div>'
       : '<div class="khLeftDone">خلصت مطلوب النهاردة ✓</div>') + '</div>' +
     '<button class="btn" data-a="read" data-v="1">قريت صفحة</button>' +
-    '<button class="btn ghost" data-a="qFromStart" style="margin-top:8px;font-size:13.5px;padding:13px">اقرأ من البداية</button>' +
+    '<button class="btn ghost" data-a="khatmaStart" style="margin-top:8px;font-size:13.5px;padding:13px">اقرأ من البداية</button>' +
     '<button class="btn ghost" data-a="qResume" style="margin-top:8px;font-size:13.5px;padding:13px">كمّل مكان ما وقفت</button>' +
     '<div style="font-size:11.5px;color:var(--mut);margin-top:10px">واقف عند صفحة <b class="num">' + ar(Math.min(604, Math.max(1, (S.quran && S.quran.last) || 1))) + '</b></div>' +
     '<div class="khToday"><span class="' + (target && todayRead >= target ? "khDone" : "") + '">قريت النهاردة <b class="num">' +
@@ -1613,10 +1613,9 @@ function qGoPage(p) {
 var qIntro = true;
 function rQuranIntro() {
   var last = Math.min(604, Math.max(1, (S.quran && S.quran.last) || 1));
-  var readPages = Object.keys((S.quran && S.quran.done) || {}).length;
   return '<div class="card fade" style="text-align:center;padding:24px 16px">' +
     '<div class="qIntroTop">القرآن الكريم</div>' +
-    '<div class="qIntroSub">' + (readPages ? '<b class="num">' + ar(readPages) + '</b> صفحة قريتها' : "لسه ما قريتش") + ' · <b class="num">٦٠٤</b> صفحة في المصحف</div>' +
+    '<div class="qIntroSub"><b class="num">٦٠٤</b> صفحة في المصحف · اقرا براحتك</div>' +
     '<button class="btn" data-a="qFromStart" style="margin-top:20px">اقرأ من البداية</button>' +
     '<button class="btn ghost" data-a="qResume" style="margin-top:10px">كمّل مكان ما وقفت</button>' +
     '<div class="qIntroLast">واقف عند صفحة ' + ar(last) + "</div></div>";
@@ -1625,8 +1624,6 @@ function r13() {
   if (qIntro) return rQuranIntro();
   var p = Math.min(604, Math.max(1, (S.quran && S.quran.last) || 1));
   var ayahs = QURAN.pages[p - 1] || [];
-  var doneMap = (S.quran && S.quran.done) || {};
-  var readPages = Object.keys(doneMap).length;
   var body = "";
   ayahs.forEach(function (a) {
     var su = a[0], num = a[1], txt = a[2];
@@ -1645,14 +1642,12 @@ function r13() {
     '<span class="qSuraLab">' + esc(qPageNames(p)) + "</span></div>" +
     '<div class="qTip">اضغط مطولا على الآية لعرض تفسيرها</div>' +
     '<div class="qText">' + body + "</div>" +
-    (doneMap[p] ? '<div class="qDone">الصفحة دي متحسبة في ختمتك ✓</div>' : "") +
     '<div class="qSrc">النص: مشروع تنزيل — <a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a> · نسخة مطابقة برسم عثماني</div>' + "</div>";
   html += '<div class="card" style="padding:12px">' +
-    '<button class="btn" data-a="quranDone">خلصت الصفحة</button>' +
     '<div class="qNav">' +
     '<button class="btn ghost" data-a="quranPrev">الصفحة اللي فاتت</button>' +
     '<button class="btn ghost" data-a="quranNext">الصفحة اللي بعدها</button></div>' +
-    '<div style="font-size:11.5px;color:var(--mut);text-align:center;margin-top:11px">قريت ' + ar(readPages) + " صفحة من ٦٠٤</div></div>";
+    '<div style="font-size:11.5px;color:var(--mut);text-align:center;margin-top:11px">قراءة حرة — من غير ما تتحسب في الختمة</div></div>';
   html += '<div class="card" style="padding:12px">' +
     '<div style="font-size:12px;color:var(--mut);margin-bottom:8px">روح لصفحة</div>' +
     '<div class="qJump"><input class="inp" id="qPageIn" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم الصفحة" value="' + p + '">' +
@@ -1899,12 +1894,12 @@ function onAction(e) {
       var arr = S.sadaqa.log[today];
       if (Array.isArray(arr)) { arr.splice(i, 1); if (!arr.length) delete S.sadaqa.log[today]; }
       save(); rerender(); break;
-    case "qFromStart": {
+    case "qFromStart": qIntro = false; qGoPage(1); break;
+    case "khatmaStart": {
       if (!confirm("هتبدأ ختمة جديدة وتصفّر العدّاد؟")) break;
       S.khatma.read = 0;
       S.khatma.log = {};
       S.khatma.day = null;
-      if (S.quran) { S.quran.done = {}; S.quran.last = 1; }
       save();
       qIntro = false; qGoPage(1);
       toast("ختمة جديدة — ربنا يوفقك");
@@ -1921,21 +1916,6 @@ function onAction(e) {
       var qs = parseInt(($("#qSuraSel") || {}).value, 10);
       if (!qs || qs < 1 || qs > 114) break;
       qGoPage(qPageOfSura(qs)); break;
-    case "quranDone":
-      var qPage = Math.min(604, Math.max(1, (S.quran.last || 1)));
-      if (!S.quran.done) S.quran.done = {};
-      var qNew = !S.quran.done[qPage];
-      if (qNew) {
-        S.quran.done[qPage] = true;
-        S.khatma.read = Math.min(S.khatma.total, (S.khatma.read || 0) + 1);
-        if (!S.khatma.log || typeof S.khatma.log !== "object") S.khatma.log = {};
-        var qToday = ymd(new Date());
-        S.khatma.log[qToday] = (S.khatma.log[qToday] || 0) + 1;
-      }
-      S.quran.last = Math.min(604, qPage + 1);
-      save(); rerender();
-      toast(qNew ? "الصفحة اتحسبت في ختمتك" : "الصفحة دي متحسبة قبل كده");
-      break;
     case "openQuran": qIntro = false; open("s13"); break;
     case "night": selNight = n; rerenderNight(); break;
     case "nightItem":
