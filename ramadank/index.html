@@ -446,6 +446,10 @@ body.light .ansBtn{background:#FFFFFF}
 .bbar .bt{flex:1;min-width:0;font-size:12px;line-height:1.6;letter-spacing:.2px;color:rgba(246,227,168,.9)}
 body.light .bcol .bl,body.light .bbar .bt{color:#8A6410}
 .sh>div{flex:1}
+/* dark theme: the mark keeps a light plate behind it, the way the icon looks */
+body:not(.light) .markimg{background-color:#FBF7EA;border-radius:12px;
+  box-shadow:0 0 0 6px #FBF7EA, 0 12px 24px -14px rgba(0,0,0,.8)}
+body:not(.light) .markimg.xs{box-shadow:0 0 0 4px #FBF7EA, 0 8px 16px -10px rgba(0,0,0,.8)}
 body.mushaf .bbar{display:none}
 body:not(.mushaf) .mush-only{display:none}
 </style>
