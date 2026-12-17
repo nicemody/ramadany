@@ -1912,6 +1912,9 @@ function onAction(e) {
       S.khatma.read = 0;
       S.khatma.log = {};
       S.khatma.day = null;
+      S.khatma.qLast = 1;
+      if (!S.quran || typeof S.quran !== "object") S.quran = { last: 1, done: {} };
+      S.quran.done = {};
       save();
       qIntro = false; qGoPage(1, "khatma");
       toast("ختمة جديدة — ربنا يوفقك");
