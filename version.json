@@ -1,9 +1,9 @@
 {
- "version": "1.15",
- "versionCode": 16,
- "date": "2026-12-17",
- "date_ar": "١٧ ديسمبر ٢٠٢٦",
+ "version": "1.16",
+ "versionCode": 17,
+ "date": "2026-12-18",
+ "date_ar": "١٨ ديسمبر ٢٠٢٦",
  "apk": "ramadany.apk",
  "size": 1172029,
- "sha256": "fcca1f352a5d9d2e7c42e67b9a9b58661c3724d4199eaadceb62421d3180aadd"
+ "sha256": "11e2e219ee3ed8ddfeca33a52e09226366202edca27dbcf9c4e2afa5ba8696f9"
 }
