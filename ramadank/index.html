@@ -1044,6 +1044,7 @@ function open(id, mode) {
   openScreen(id);
 }
 function openScreen(id) {
+  if (id === "s12") hadithView = null;
   current = id;
   document.body.classList.toggle("mushaf", id === "s13" || id === "tafsir");
   var t = TITLES[id] || ["", ""];
@@ -1744,17 +1745,21 @@ function hadithDayNo(now) {
   var ri = ramInfo(wirdDay(now).date);
   return ri.inRamadan ? ri.day : hadithIndex(now) + 1;
 }
+var hadithView = null;
 function r12() {
-  var now = new Date(), h = HADITHS[hadithIndex(now)];
+  var now = new Date(), base = hadithIndex(now);
+  var idx = hadithView == null ? base : Math.max(0, Math.min(base, hadithView));
+  var h = HADITHS[idx];
   if (!h) return "";
   var html = '<div class="card fade">' +
-    '<div class="hdHead"><span class="hdLab">حديث اليوم</span><span class="hdDay">' + (ramInfo(wirdDay(now).date).inRamadan ? "يوم " + ar(hadithDayNo(now)) : "حديث " + ar(hadithIndex(now) + 1) + " من " + ar(HADITHS.length)) + "</span></div>" +
+    '<div class="hdHead"><span class="hdLab">حديث اليوم</span></div>' +
     '<div class="hdRawi">' + esc(h.r) + "</div>" +
     (h.i ? '<div class="hdIntro">' + esc(h.i) + "</div>" : "") +
     '<div class="hdMatn">«' + esc(h.m) + "»</div>" +
     '<div class="hdSrc">' + esc(h.s) + (h.g ? '<span class="hdG">' + esc(h.g) + "</span>" : "") + "</div></div>";
   html += '<div class="card"><div class="hdMeaningLab">المعنى بكلام بسيط</div>' +
     '<div class="hdMeaning">' + esc(h.e) + "</div></div>";
+  if (idx > 0) html += '<button class="btn ghost" data-a="hPrev" style="margin-bottom:10px">الحديث السابق</button>';
   html += '<p class="hint">الحديث بيتغير لوحده كل يوم، ومفيش تكرار في الشهر. المجموعة ' + ar(HADITHS.length) + ' حديث من الأربعين النووية ورياض الصالحين والصحيحين والسنن، وكل حديث مكتوب بمصدره وحكمه.</p>';
   return html;
 }
@@ -1808,6 +1813,11 @@ function onAction(e) {
   var now = new Date(), today = ymd(now);
 
   switch (a) {
+    case "hPrev":
+      var b0 = hadithIndex(now), c0 = hadithView == null ? b0 : hadithView;
+      hadithView = Math.max(0, Math.min(b0, c0) - 1);
+      rerender();
+      break;
     case "d2": dayOffset2 = +v; rerender(); break;
     case "addDua":
       var dt = $("#duaIn").value.trim();
