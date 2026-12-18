@@ -1,9 +1,9 @@
 {
- "version": "1.1",
- "versionCode": 2,
- "date": "2026-12-17",
- "date_ar": "١٧ ديسمبر ٢٠٢٦",
+ "version": "1.2",
+ "versionCode": 3,
+ "date": "2026-12-18",
+ "date_ar": "١٨ ديسمبر ٢٠٢٦",
  "apk": "ramadank.apk",
- "size": 1536573,
- "sha256": "be5a765a8d95700c57d2380601b631e3dfe54d608d05e784f3e1a202da9fb6e9"
+ "size": 1585725,
+ "sha256": "e7be61ffa0997ef6b8d99ac107de01a2392354c979f217898cbfc02f81a3d90c"
 }
